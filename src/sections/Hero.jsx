@@ -99,7 +99,7 @@ export const Hero = () => {
 >
   <AnimatedBorderButton>
     <Download className="w-5 h-5" />
-    Download CV
+    Download Resume
   </AnimatedBorderButton>
 </a>
             </div>
