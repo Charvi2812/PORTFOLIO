@@ -29,7 +29,7 @@ const projects = [
     
     github: "https://github.com/Charvi2812/Binge-Watch",
   },
-  
+
 ];
 
 export const Projects = () => {
