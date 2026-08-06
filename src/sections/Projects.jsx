@@ -9,6 +9,7 @@ const projects = [
     tags: ["React", "Tailwind CSS", "Fast API", "Appwrite"],
    
     github: "https://github.com/Charvi2812/Smart-Public-Service-CRM-PS-CRM",
+    link: "https://civicpulse-public.vercel.app/",
   },
   {
     title: "Health-Tech",
