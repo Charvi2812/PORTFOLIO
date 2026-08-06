@@ -11,6 +11,26 @@ const projects = [
     github: "https://github.com/Charvi2812/Smart-Public-Service-CRM-PS-CRM",
     link: "https://civicpulse-public.vercel.app/",
   },
+   {
+    title: "Celestia",
+    description:
+      "A full-stack astronomy web application that lets users travel back in time and visualize the night sky exactly as it appeared on any date, time, and location. Whether it's your birthday, an anniversary, or a historic event, Celestial Time Capsule recreates the celestial view with stars, planets, constellations, and astronomy insights.",
+    image: "/projects/celestia.png",
+    tags: ["React", "Tailwind CSS", "Fast API", "Three.js", "Pydantic"],
+   
+    github: "https://github.com/Charvi2812/celestial-time-capsule",
+    link: "https://celestial-time-capsule-2zk8.vercel.app/",
+  },
+   {
+    title: "Check your well being",
+    description:
+      "A Machine Learning-based web application that predicts an individual's mental health risk based on social media usage patterns and personal attributes. The application combines a FastAPI backend with an interactive frontend to provide real-time predictions.",
+    image: "/projects/well being.png",
+    tags: ["JavaScript", "CSS", "Fast API", "Scikit-learn", "Pandas"],
+   
+    github: "https://github.com/Charvi2812/Check-how-well-you-are...",
+    link: "https://check-how-well-you-are-1.onrender.com/",
+  },
   {
     title: "Health-Tech",
     description:
