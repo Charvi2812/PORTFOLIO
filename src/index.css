@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f1418;
+  --color-foreground: #f0f2f5;
+
+  --color-card: #141a1f;
+
+  --color-primary: #20b2a6;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #1f2830;
+  --color-secondary-foreground: #20b2a6;
+
+  --color-muted: #252e37;
+  --color-muted-foreground: #7a8491;
+
+  --color-border: #242b32;
+
+  --radius: 0.75rem;
+
+  --color-highlight: #f5a623;
+  --color-surface: #1a2329;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+
+  .glass-strong {
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px
+      color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px
+        color-mix(in srgb, var(--color-primary) 20%, transparent),
+      inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes slow-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(20px, -30px);
+    }
+    50% {
+      transform: translate(-15px, -20px);
+    }
+    75% {
+      transform: translate(30px, 10px);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+
+  @keyframes animated-border {
+    0% {
+      stroke-dashoffset: 400;
+    }
+    100% {
+      stroke-dashoffset: -550;
+    }
+  }
+
+  .group:hover .animated-border-path {
+    animation: animated-border 1.5s linear infinite;
+  }
+
+  .animated-border:hover {
+    background-color: color-mix(in srgb, #26c4b8 15%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 20px color-mix(in srgb, #26c4b8 20%, transparent);
+  }
+
+  .timeline-glow {
+    box-shadow: 0 0 40px
+        color-mix(in srgb, var(--color-primary) 35%, transparent),
+      0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+
+  .section-display-heading {
+    color: var(--color-secondary-foreground);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.065em;
+    line-height: 0.9;
+    text-shadow: 0 0 28px color-mix(in srgb, var(--color-primary) 32%, transparent);
+  }
+
+  .about-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    animation: fade-in 0.8s ease-out both, card-float 5.5s ease-in-out var(--card-delay) infinite;
+    transition: transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
+  }
+
+  .about-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -55%;
+    background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--color-primary) 24%, transparent), transparent 25%), radial-gradient(circle at 70% 70%, color-mix(in srgb, #f5a623 14%, transparent), transparent 23%);
+    opacity: 0.75;
+    animation: ambient-glow 9s ease-in-out infinite alternate;
+  }
+
+  .about-card:hover {
+    animation: none;
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--color-primary) 65%, transparent);
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+
+  .about-card:hover::before {
+    opacity: 1;
+  }
+
+  @keyframes ambient-glow {
+    from { transform: translate3d(-6%, -4%, 0) scale(0.95); }
+    to { transform: translate3d(7%, 6%, 0) scale(1.1); }
+  }
+
+  @keyframes card-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .typing-paragraph span {
+    display: inline-block;
+    opacity: 0;
+    position: relative;
+    margin-right: 0.28em;
+    animation: type-word 85ms steps(2, end) var(--word-delay) forwards;
+  }
+
+  .typing-paragraph span::after {
+    content: "▏";
+    position: absolute;
+    right: -0.18em;
+    top: 0;
+    color: var(--color-primary);
+    font-family: Inter, sans-serif;
+    opacity: 0;
+    animation: word-cursor 110ms steps(1, end) var(--word-delay) both;
+  }
+
+  @keyframes type-word {
+    from { opacity: 0; transform: translateY(0.3em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes word-cursor {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+  }
+
+  .project-card {
+    position: relative;
+    isolation: isolate;
+    transition: box-shadow 450ms ease, border-color 450ms ease;
+  }
+
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 62%, transparent);
+    box-shadow: 0 18px 45px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    z-index: 5;
+    opacity: 0;
+    background: radial-gradient(260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in srgb, #e9fffd 40%, transparent) 0%, color-mix(in srgb, var(--color-primary) 28%, transparent) 34%, transparent 74%);
+    mix-blend-mode: screen;
+    transition: opacity 350ms ease;
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.14);
+    filter: brightness(1.12) saturate(1.12);
+  }
+
+  .project-hover-copy, .project-tag { transition: color 300ms ease, border-color 300ms ease, background-color 300ms ease, transform 300ms ease; }
+
+  .project-card:hover .project-hover-copy,
+  .project-card:hover .project-tag {
+    color: color-mix(in srgb, var(--color-foreground) 88%, var(--color-primary));
+  }
+
+  .project-card:hover .project-tag {
+    background-color: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+    border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .projects-section {
+    isolation: isolate;
+  }
+
+  .projects-section::after {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--section-spotlight-x, 50%) var(--section-spotlight-y, 50%), color-mix(in srgb, #d9fffb 16%, transparent), color-mix(in srgb, var(--color-primary) 10%, transparent) 34%, transparent 72%);
+    mix-blend-mode: screen;
+    transition: opacity 350ms ease;
+  }
+
+  .projects-section:hover::after {
+    opacity: 1;
+  }
+}
