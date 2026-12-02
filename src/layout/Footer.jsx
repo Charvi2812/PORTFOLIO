@@ -1,4 +1,4 @@
-import { Github, Linkedin,  Heart } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/Charvi2812", label: "GitHub" },
@@ -14,8 +14,6 @@ const footerLinks = [
 ];
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="py-12 border-t border-border">
       <div className="container mx-auto px-6">
