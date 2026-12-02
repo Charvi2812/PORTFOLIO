@@ -100,7 +100,7 @@ export const Hero = () => {
   </Button>
 </a>
              <a 
-  href="/Charvi Agarwal.pdf"
+  href="/projects/Charvi.pdf"
   download
 >
   <AnimatedBorderButton>
